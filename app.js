@@ -2,9 +2,21 @@ const env = require('dotenv').config();
 const express = require ('express');
 const app = express();
 const mongoose = require('mongoose');
+const path = require('path');
 const db = require('./config/db');
-
 db();
+
+// Route imports
+const landingRoutes = require('./routes/user/landingRoutes');
+
+app.use (express.json());
+app.use(express.urlencoded({extended: true}));
+app.use(express.static("public"));
+
+app.set ('view engine', 'ejs');
+
+// User routes
+app.use('/', landingRoutes);
 
 // Server test
 app.get('/test', (req, res) => {
